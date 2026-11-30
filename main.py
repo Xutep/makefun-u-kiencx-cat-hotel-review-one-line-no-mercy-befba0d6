@@ -31,6 +31,12 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(text)
+    # Read the file back and verify it holds exactly the review: a
+    # truncated or re-encoded write must fail loudly, not ship silently.
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != text:
+        raise SystemExit("verification failed: entry.txt does not match the review")
     print("wrote %d characters to %s" % (len(text), path))
     print(text)
 
